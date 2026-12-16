@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    x:Class="AIVisionAssistant.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:camera="clr-namespace:CommunityToolkit.Maui.Views;assembly=CommunityToolkit.Maui.Camera"
+    BackgroundColor="#0D0B1C"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="22,35,22,35"
+            Spacing="20">
+
+            <!-- Логотип та назва -->
+            <VerticalStackLayout
+                Spacing="8"
+                HorizontalOptions="Center">
+
+                <Label
+                    Text="◉"
+                    FontSize="56"
+                    TextColor="#B784FF"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="AIVisionAssistant"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Інтелектуальний помічник для людей із порушеннями зору"
+                    FontSize="14"
+                    TextColor="#C6C0D8"
+                    HorizontalTextAlignment="Center"
+                    MaximumWidthRequest="310" />
+
+            </VerticalStackLayout>
+
+            <!-- Заголовок камери -->
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label
+                    Text="Аналіз оточення"
+                    FontSize="21"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="#203D35"
+                    Stroke="#358A6E"
+                    StrokeThickness="1"
+                    Padding="10,5"
+                    StrokeShape="RoundRectangle 14">
+
+                    <Label
+                        Text="●  Камера"
+                        TextColor="#7BE4B4"
+                        FontSize="12" />
+
+                </Border>
+
+            </Grid>
+
+            <!-- Живе відео з камери -->
+            <camera:CameraView
+                x:Name="CameraView"
+                HeightRequest="300"
+                WidthRequest="350"
+                HorizontalOptions="Center"
+                VerticalOptions="Center" />
+
+            <!-- Статус -->
+            <Border
+                BackgroundColor="#211B36"
+                Stroke="#3F345B"
+                StrokeThickness="1"
+                Padding="16"
+                StrokeShape="RoundRectangle 18">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="СТАН ЗАСТОСУНКУ"
+                        FontSize="11"
+                        FontAttributes="Bold"
+                        TextColor="#B784FF" />
+
+                    <Label
+                        x:Name="StatusLabel"
+                        Text="Підготовка камери..."
+                        FontSize="15"
+                        TextColor="White"
+                        LineBreakMode="WordWrap" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Результат -->
+            <Border
+                BackgroundColor="#211B36"
+                Stroke="#3F345B"
+                StrokeThickness="1"
+                Padding="18"
+                StrokeShape="RoundRectangle 18">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="✦  Результат аналізу"
+                        FontSize="17"
+                        FontAttributes="Bold"
+                        TextColor="#D6B7FF" />
+
+                    <Label
+                        x:Name="ResultLabel"
+                        Text="Результат аналізу з'явиться тут."
+                        FontSize="17"
+                        TextColor="White"
+                        LineBreakMode="WordWrap" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <!-- Голосова команда -->
+            <Button
+                Text="🎙  Голосова команда"
+                Clicked="OnVoiceCommandClicked"
+                BackgroundColor="#7741C8"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                HeightRequest="64"
+                SemanticProperties.Hint="Активувати розпізнавання голосової команди" />
+
+            <!-- Пошук предметів -->
+            <Button
+                Text="⌕  Знайти предмети"
+                Clicked="OnTakePhotoClicked"
+                BackgroundColor="#30244D"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                BorderColor="#8C5BD5"
+                BorderWidth="1"
+                HeightRequest="64"
+                SemanticProperties.Hint="Розпізнати предмети у кадрі" />
+
+            <!-- Детальний опис -->
+            <Button
+                Text="✦  Детальніше про оточення"
+                Clicked="OnDetailedDescriptionClicked"
+                BackgroundColor="#30244D"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                BorderColor="#B784FF"
+                BorderWidth="1"
+                HeightRequest="64"
+                SemanticProperties.Hint="Отримати розширений опис оточення" />
+
+            <!-- Повторне озвучення -->
+            <Button
+                Text="◖))  Повторити озвучення"
+                Clicked="OnSpeakClicked"
+                BackgroundColor="#211B36"
+                TextColor="White"
+                FontSize="17"
+                CornerRadius="18"
+                BorderColor="#59477F"
+                BorderWidth="1"
+                HeightRequest="60"
+                SemanticProperties.Hint="Повторити останній результат аналізу" />
+
+            <Label
+                Text="AIVisionAssistant • AI Accessibility"
+                FontSize="12"
+                TextColor="#8C829F"
+                HorizontalTextAlignment="Center"
+                Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
